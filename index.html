@@ -1,0 +1,1898 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Алмаз — кулинария в Самаре</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --bg: #f7f5f0;
+        --surface: #ffffff;
+        --text: #1e1e2a;
+        --text-soft: #5a5a6e;
+        --muted: #b0ad9e;
+        --accent: #b48b6a;
+        --accent-light: #d4bfaa;
+        --accent-dark: #7a5d44;
+        --border: #e8e4dc;
+        --shadow: 0 12px 40px rgba(0, 0, 0, 0.04);
+        --radius: 20px;
+        --radius-sm: 12px;
+        --transition: all 0.25s ease;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* ===== HEADER ===== */
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+        transition: var(--transition);
+      }
+
+      header.scrolled {
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 0;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+      }
+
+      .logo-icon {
+        width: 38px;
+        height: 38px;
+        background: var(--accent);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        color: #fff;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+      }
+
+      .logo-text {
+        font-family: "Playfair Display", serif;
+        font-size: 20px;
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      .logo-text span {
+        display: block;
+        font-family: "Inter", sans-serif;
+        font-size: 9px;
+        font-weight: 400;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+      }
+
+      nav a {
+        text-decoration: none;
+        color: var(--text-soft);
+        font-size: 13px;
+        font-weight: 500;
+        transition: var(--transition);
+        position: relative;
+      }
+
+      nav a:hover {
+        color: var(--accent-dark);
+      }
+
+      nav a::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0;
+        height: 1.5px;
+        background: var(--accent);
+        transition: var(--transition);
+      }
+
+      nav a:hover::after {
+        width: 100%;
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .header-phone {
+        font-weight: 500;
+        font-size: 13px;
+        color: var(--text);
+        text-decoration: none;
+        letter-spacing: 0.2px;
+      }
+
+      .header-phone:hover {
+        color: var(--accent-dark);
+      }
+
+      .cart-btn {
+        position: relative;
+        background: var(--text);
+        color: #fff;
+        border: none;
+        padding: 8px 18px;
+        border-radius: 40px;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: var(--transition);
+        font-family: "Inter", sans-serif;
+      }
+
+      .cart-btn:hover {
+        background: var(--accent-dark);
+        transform: scale(1.02);
+      }
+
+      .cart-badge {
+        background: var(--accent);
+        color: #fff;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10px;
+        font-weight: 600;
+      }
+
+      .burger {
+        display: none;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 4px;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .burger span {
+        display: block;
+        width: 22px;
+        height: 1.5px;
+        background: var(--text);
+        transition: var(--transition);
+        border-radius: 2px;
+      }
+
+      /* ===== HERO ===== */
+      .hero {
+        padding: 130px 0 70px;
+        background: var(--bg);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero .container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+      }
+
+      .hero-content h1 {
+        font-family: "Playfair Display", serif;
+        font-size: 48px;
+        font-weight: 500;
+        line-height: 1.1;
+        color: var(--text);
+        margin-bottom: 16px;
+      }
+
+      .hero-content h1 em {
+        font-style: italic;
+        color: var(--accent);
+        font-weight: 400;
+      }
+
+      .hero-content p {
+        font-size: 16px;
+        color: var(--text-soft);
+        max-width: 440px;
+        margin-bottom: 28px;
+        line-height: 1.7;
+      }
+
+      .hero-buttons {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 28px;
+        border-radius: 40px;
+        font-weight: 500;
+        font-size: 13px;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+        transition: var(--transition);
+        font-family: "Inter", sans-serif;
+      }
+
+      .btn-primary {
+        background: var(--text);
+        color: #fff;
+      }
+
+      .btn-primary:hover {
+        background: var(--accent-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      }
+
+      .btn-outline {
+        background: transparent;
+        color: var(--text);
+        border: 1.5px solid var(--border);
+      }
+
+      .btn-outline:hover {
+        border-color: var(--accent);
+        color: var(--accent-dark);
+        transform: translateY(-2px);
+      }
+
+      .hero-stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        margin-top: 40px;
+        padding-top: 28px;
+        border-top: 1px solid var(--border);
+      }
+
+      .stat-item .stat-number {
+        font-family: "Playfair Display", serif;
+        font-size: 28px;
+        font-weight: 500;
+        color: var(--text);
+      }
+
+      .stat-item .stat-label {
+        font-size: 12px;
+        color: var(--muted);
+        letter-spacing: 0.3px;
+      }
+
+      .hero-image {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .hero-image img {
+        width: 100%;
+        max-width: 480px;
+        border-radius: var(--radius);
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.04);
+        object-fit: cover;
+        aspect-ratio: 1/1;
+        background: var(--surface);
+      }
+
+      /* ===== TRUST BAR ===== */
+      .trust-bar {
+        background: var(--surface);
+        padding: 16px 0;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .trust-bar .container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 32px;
+        flex-wrap: wrap;
+      }
+
+      .trust-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 400;
+        color: var(--text-soft);
+        letter-spacing: 0.3px;
+      }
+
+      .trust-item .icon {
+        font-size: 16px;
+      }
+
+      /* ===== SECTIONS ===== */
+      section {
+        padding: 70px 0;
+      }
+
+      .section-label {
+        display: inline-block;
+        font-size: 10px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+
+      .section-title {
+        font-family: "Playfair Display", serif;
+        font-size: 34px;
+        font-weight: 500;
+        margin-bottom: 10px;
+        color: var(--text);
+      }
+
+      .section-subtitle {
+        font-size: 15px;
+        color: var(--text-soft);
+        max-width: 520px;
+        line-height: 1.7;
+      }
+
+      .section-header {
+        margin-bottom: 40px;
+      }
+
+      .section-header.center {
+        text-align: center;
+      }
+
+      .section-header.center .section-subtitle {
+        margin: 0 auto;
+      }
+
+      /* ===== CATALOG ===== */
+      .filters {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 32px;
+      }
+
+      .filter-btn {
+        padding: 6px 20px;
+        border-radius: 40px;
+        border: 1.5px solid var(--border);
+        background: transparent;
+        font-family: "Inter", sans-serif;
+        font-weight: 500;
+        font-size: 12px;
+        cursor: pointer;
+        transition: var(--transition);
+        color: var(--text-soft);
+      }
+
+      .filter-btn:hover {
+        border-color: var(--accent);
+        color: var(--text);
+      }
+
+      .filter-btn.active {
+        background: var(--text);
+        color: #fff;
+        border-color: var(--text);
+      }
+
+      .catalog-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+      }
+
+      .product-card {
+        background: var(--surface);
+        border-radius: var(--radius-sm);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        border: 1px solid var(--border);
+      }
+
+      .product-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 48px rgba(0, 0, 0, 0.06);
+      }
+
+      .product-image {
+        height: 180px;
+        overflow: hidden;
+        background: var(--bg);
+      }
+
+      .product-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: var(--transition);
+      }
+
+      .product-card:hover .product-image img {
+        transform: scale(1.03);
+      }
+
+      .product-body {
+        padding: 18px 20px 20px;
+      }
+
+      .product-category {
+        font-size: 10px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        color: var(--muted);
+        margin-bottom: 4px;
+      }
+
+      .product-name {
+        font-family: "Playfair Display", serif;
+        font-size: 17px;
+        font-weight: 500;
+        margin-bottom: 4px;
+      }
+
+      .product-desc {
+        font-size: 12px;
+        color: var(--text-soft);
+        margin-bottom: 14px;
+        line-height: 1.5;
+      }
+
+      .product-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .product-price {
+        font-weight: 600;
+        font-size: 18px;
+        color: var(--text);
+      }
+
+      .product-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .qty-control {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        background: var(--bg);
+        border-radius: 40px;
+        padding: 2px 4px;
+      }
+
+      .qty-control button {
+        background: none;
+        border: none;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--text-soft);
+        transition: var(--transition);
+      }
+
+      .qty-control button:hover {
+        background: var(--surface);
+      }
+
+      .qty-control span {
+        font-weight: 500;
+        font-size: 13px;
+        min-width: 18px;
+        text-align: center;
+      }
+
+      .add-to-cart {
+        background: var(--text);
+        color: #fff;
+        border: none;
+        padding: 6px 14px;
+        border-radius: 40px;
+        font-weight: 500;
+        font-size: 12px;
+        cursor: pointer;
+        transition: var(--transition);
+        font-family: "Inter", sans-serif;
+      }
+
+      .add-to-cart:hover {
+        background: var(--accent-dark);
+      }
+
+      .add-to-cart.added {
+        background: #8ba888;
+      }
+
+      /* ===== ABOUT ===== */
+      .about-section {
+        background: var(--surface);
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 56px;
+        align-items: center;
+      }
+
+      .about-image img {
+        width: 100%;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+      }
+
+      .about-features {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-top: 20px;
+      }
+
+      .about-feature {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        background: var(--bg);
+        border-radius: var(--radius-sm);
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      /* ===== TESTIMONIALS ===== */
+      .testimonials-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+
+      .testimonial-card {
+        background: var(--surface);
+        padding: 24px 26px;
+        border-radius: var(--radius-sm);
+        box-shadow: var(--shadow);
+        border: 1px solid var(--border);
+      }
+
+      .testimonial-stars {
+        color: #c9a87c;
+        margin-bottom: 8px;
+        font-size: 13px;
+        letter-spacing: 2px;
+      }
+
+      .testimonial-text {
+        font-family: "Playfair Display", serif;
+        font-size: 17px;
+        line-height: 1.5;
+        color: var(--text);
+        margin-bottom: 14px;
+      }
+
+      .testimonial-author {
+        font-weight: 600;
+        font-size: 13px;
+      }
+
+      .testimonial-role {
+        font-size: 12px;
+        color: var(--text-soft);
+      }
+
+      /* ===== LOCATIONS ===== */
+      .locations-section {
+        background: var(--bg);
+      }
+
+      .locations-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+
+      .location-card {
+        background: var(--surface);
+        padding: 24px;
+        border-radius: var(--radius-sm);
+        box-shadow: var(--shadow);
+        border: 1px solid var(--border);
+        transition: var(--transition);
+      }
+
+      .location-card:hover {
+        transform: translateY(-4px);
+      }
+
+      .location-card .icon {
+        font-size: 22px;
+        margin-bottom: 8px;
+      }
+
+      .location-card h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 17px;
+        font-weight: 500;
+        margin-bottom: 4px;
+      }
+
+      .location-card p {
+        font-size: 13px;
+        color: var(--text-soft);
+        margin-bottom: 10px;
+      }
+
+      .location-card a {
+        color: var(--accent-dark);
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 13px;
+      }
+
+      .location-card a:hover {
+        text-decoration: underline;
+      }
+
+      /* ===== CTA ===== */
+      .cta-section {
+        background: var(--surface);
+        text-align: center;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .cta-section h2 {
+        font-family: "Playfair Display", serif;
+        font-size: 34px;
+        font-weight: 500;
+        margin-bottom: 12px;
+      }
+
+      .cta-section p {
+        color: var(--text-soft);
+        font-size: 15px;
+        max-width: 480px;
+        margin: 0 auto 28px;
+      }
+
+      .cta-section .btn {
+        background: var(--text);
+        color: #fff;
+      }
+
+      .cta-section .btn:hover {
+        background: var(--accent-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      }
+
+      /* ===== FOOTER ===== */
+      footer {
+        background: var(--text);
+        color: rgba(255, 255, 255, 0.65);
+        padding: 48px 0 28px;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 32px;
+        margin-bottom: 32px;
+      }
+
+      .footer-brand h3 {
+        font-family: "Playfair Display", serif;
+        color: #fff;
+        font-size: 20px;
+        font-weight: 500;
+        margin-bottom: 6px;
+      }
+
+      .footer-brand p {
+        font-size: 13px;
+        max-width: 280px;
+        line-height: 1.7;
+        color: rgba(255, 255, 255, 0.5);
+      }
+
+      .footer-col h4 {
+        color: #fff;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        margin-bottom: 14px;
+      }
+
+      .footer-col a {
+        display: block;
+        color: rgba(255, 255, 255, 0.5);
+        text-decoration: none;
+        font-size: 13px;
+        margin-bottom: 8px;
+        transition: var(--transition);
+      }
+
+      .footer-col a:hover {
+        color: #fff;
+      }
+
+      .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        padding-top: 20px;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.3);
+      }
+
+      /* ===== CART DRAWER ===== */
+      .drawer-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.2);
+        z-index: 200;
+        opacity: 0;
+        pointer-events: none;
+        transition: var(--transition);
+      }
+
+      .drawer-overlay.open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .drawer {
+        position: fixed;
+        top: 0;
+        right: 0;
+        height: 100%;
+        width: 480px;
+        max-width: 94vw;
+        background: var(--surface);
+        z-index: 201;
+        transform: translateX(100%);
+        transition: var(--transition);
+        display: flex;
+        flex-direction: column;
+        box-shadow: -12px 0 48px rgba(0, 0, 0, 0.06);
+        border-radius: 0 0 0 var(--radius);
+      }
+
+      .drawer.open {
+        transform: translateX(0);
+      }
+
+      .drawer-header {
+        padding: 20px 24px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .drawer-header h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 22px;
+        font-weight: 500;
+      }
+
+      .drawer-close {
+        background: none;
+        border: none;
+        font-size: 22px;
+        cursor: pointer;
+        color: var(--muted);
+        transition: var(--transition);
+        padding: 4px;
+      }
+
+      .drawer-close:hover {
+        color: var(--text);
+      }
+
+      .drawer-body {
+        flex: 1;
+        overflow-y: auto;
+        padding: 16px 24px;
+      }
+
+      .drawer-empty {
+        text-align: center;
+        color: var(--muted);
+        padding: 48px 0;
+        font-size: 15px;
+      }
+
+      .drawer-item {
+        display: flex;
+        gap: 14px;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .drawer-item img {
+        width: 54px;
+        height: 54px;
+        object-fit: cover;
+        border-radius: 8px;
+        background: var(--bg);
+        flex-shrink: 0;
+      }
+
+      .drawer-item-info {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .drawer-item-info h4 {
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .drawer-item-info .meta {
+        font-size: 13px;
+        color: var(--text-soft);
+      }
+
+      .drawer-item-remove {
+        background: none;
+        border: none;
+        color: var(--muted);
+        cursor: pointer;
+        font-size: 12px;
+        padding: 0;
+        text-align: left;
+        transition: var(--transition);
+        font-family: "Inter", sans-serif;
+      }
+
+      .drawer-item-remove:hover {
+        color: #c0392b;
+      }
+
+      .drawer-item-price {
+        font-weight: 600;
+        font-size: 15px;
+        color: var(--text);
+        flex-shrink: 0;
+        padding-top: 2px;
+      }
+
+      .drawer-footer {
+        padding: 20px 24px 24px;
+        border-top: 1px solid var(--border);
+        background: var(--bg);
+        border-radius: 0 0 0 var(--radius);
+      }
+
+      .drawer-total {
+        display: flex;
+        justify-content: space-between;
+        font-weight: 600;
+        font-size: 18px;
+        margin-bottom: 16px;
+        color: var(--text);
+      }
+
+      .drawer-form input,
+      .drawer-form select,
+      .drawer-form textarea {
+        width: 100%;
+        padding: 10px 14px;
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius-sm);
+        font-family: "Inter", sans-serif;
+        font-size: 13px;
+        margin-bottom: 10px;
+        transition: var(--transition);
+        background: var(--surface);
+        color: var(--text);
+      }
+
+      .drawer-form input:focus,
+      .drawer-form select:focus,
+      .drawer-form textarea:focus {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(180, 139, 106, 0.1);
+      }
+
+      .drawer-form input::placeholder,
+      .drawer-form textarea::placeholder {
+        color: var(--muted);
+      }
+
+      .checkout-msg {
+        display: none;
+        background: #8ba888;
+        color: #fff;
+        padding: 14px 18px;
+        border-radius: var(--radius-sm);
+        font-weight: 500;
+        font-size: 13px;
+        margin-top: 12px;
+        text-align: center;
+      }
+
+      .checkout-msg.show {
+        display: block;
+      }
+
+      /* ===== RESPONSIVE ===== */
+      @media (max-width: 1024px) {
+        .catalog-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 868px) {
+        .hero .container {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+
+        .hero-content p {
+          margin: 0 auto 24px;
+        }
+
+        .hero-buttons {
+          justify-content: center;
+        }
+
+        .hero-stats {
+          grid-template-columns: repeat(2, 1fr);
+          text-align: center;
+        }
+
+        .hero-image img {
+          max-width: 360px;
+        }
+
+        .about-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .testimonials-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .locations-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .drawer {
+          width: 100%;
+          max-width: 100%;
+          border-radius: 0;
+        }
+      }
+
+      @media (max-width: 640px) {
+        nav {
+          display: none;
+          position: absolute;
+          top: 100%;
+          left: 0;
+          right: 0;
+          background: var(--surface);
+          flex-direction: column;
+          padding: 16px 24px;
+          gap: 14px;
+          border-bottom: 1px solid var(--border);
+          box-shadow: 0 12px 32px rgba(0, 0, 0, 0.04);
+        }
+
+        nav.open {
+          display: flex;
+        }
+
+        .burger {
+          display: flex;
+        }
+
+        .header-phone {
+          display: none;
+        }
+
+        .catalog-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-content h1 {
+          font-size: 32px;
+        }
+
+        .section-title {
+          font-size: 26px;
+        }
+
+        .footer-grid {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+
+        .about-features {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-stats {
+          grid-template-columns: 1fr 1fr;
+          gap: 12px;
+        }
+
+        .stat-item .stat-number {
+          font-size: 22px;
+        }
+
+        .drawer {
+          width: 100%;
+          max-width: 100%;
+          border-radius: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ===== HEADER ===== -->
+    <header>
+      <div class="container header-inner">
+        <a href="#" class="logo">
+          <div class="logo-icon">✦</div>
+          <div class="logo-text">Алмаз<span>Кулинария в Самаре</span></div>
+        </a>
+
+        <nav id="mainNav">
+          <a href="#catalog">Меню</a>
+          <a href="#about">О нас</a>
+          <a href="#testimonials">Отзывы</a>
+          <a href="#locations">Адреса</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="tel:+79277638805" class="header-phone">+7 (927) 763-88-05</a>
+          <button class="cart-btn" id="cartBtn">
+            🛒 Корзина
+            <span class="cart-badge" id="cartCount">0</span>
+          </button>
+          <button class="burger" id="burgerBtn">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="hero">
+      <div class="container">
+        <div class="hero-content">
+          <h1>Готовим лучшее <br /><em>для вас уже 25 лет</em></h1>
+          <p>
+            Торты, пироги, горячие обеды и банкетные блюда — только из
+            натуральных продуктов, без консервантов.
+          </p>
+          <div class="hero-buttons">
+            <a href="#catalog" class="btn btn-primary">Смотреть меню</a>
+            <a href="#locations" class="btn btn-outline">Найти точку</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <div class="stat-number">25</div>
+              <div class="stat-label">лет на рынке</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">550+</div>
+              <div class="stat-label">партнёров</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">200+</div>
+              <div class="stat-label">блюд</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">3</div>
+              <div class="stat-label">точки продаж</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img
+            src="http://m-files.cdnvideo.ru/lpfile/6/4/c/64c54da55be3b21d6c6484641b298b3d.jpg"
+            alt="Кулинария Алмаз"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TRUST BAR ===== -->
+    <div class="trust-bar">
+      <div class="container">
+        <span class="trust-item"
+          ><span class="icon">🌿</span> Натуральные продукты</span
+        >
+        <span class="trust-item"
+          ><span class="icon">🚫</span> Без консервантов</span
+        >
+        <span class="trust-item"
+          ><span class="icon">🚚</span> Доставка по Самаре</span
+        >
+        <span class="trust-item"
+          ><span class="icon">🏪</span> Опт для кафе</span
+        >
+        <span class="trust-item"
+          ><span class="icon">💳</span> Оплата онлайн</span
+        >
+      </div>
+    </div>
+
+    <!-- ===== CATALOG ===== -->
+    <section id="catalog">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Меню</span>
+          <h2 class="section-title">Соберите заказ онлайн</h2>
+          <p class="section-subtitle">
+            Больше 200 блюд: от домашних пирогов до банкетных наборов.
+          </p>
+        </div>
+
+        <div class="filters" id="filters"></div>
+        <div class="catalog-grid" id="grid"></div>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="about-section" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-image">
+            <img
+              src="http://m-files.cdnvideo.ru/lpfile/a/9/6/a962c9dc214cba81ebdd673393977cb7.jpg"
+              alt="Кулинария Алмаз"
+            />
+          </div>
+          <div>
+            <span class="section-label">О нас</span>
+            <h2 class="section-title">От семейной кухни до 550 партнёров</h2>
+            <p
+              style="color: var(--text-soft); line-height: 1.8; font-size: 15px"
+            >
+              Мы открылись в 2001 году на Мехзаводе с одной целью — готовить
+              вкусную домашнюю еду из натуральных продуктов.
+            </p>
+            <div class="about-features">
+              <div class="about-feature">👨‍🍳 Собственное производство</div>
+              <div class="about-feature">📦 Без посредников</div>
+              <div class="about-feature">🏅 Контроль качества</div>
+              <div class="about-feature">🚚 Доставка в офис и домой</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section id="testimonials">
+      <div class="container">
+        <div class="section-header center">
+          <span class="section-label">Отзывы</span>
+          <h2 class="section-title">Нам доверяют</h2>
+          <p class="section-subtitle">
+            Реальные отзывы от клиентов и партнёров из Самары
+          </p>
+        </div>
+
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <div class="testimonial-text">
+              «Заказываем обеды в офис уже второй год — всегда вовремя, вкусно и
+              разнообразно»
+            </div>
+            <div class="testimonial-author">Елена, HR-менеджер</div>
+            <div class="testimonial-role">Команда 40 человек</div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <div class="testimonial-text">
+              «Торт на свадьбу был идеальным. Гости до сих пор вспоминают!»
+            </div>
+            <div class="testimonial-author">Марина Сергеевна</div>
+            <div class="testimonial-role">Клиент с 2015 года</div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <div class="testimonial-text">
+              «Берём выпечку оптом — стабильное качество и всегда свежая партия»
+            </div>
+            <div class="testimonial-author">Артём</div>
+            <div class="testimonial-role">Владелец кофейни, партнёр с 2021</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== LOCATIONS ===== -->
+    <section class="locations-section" id="locations">
+      <div class="container">
+        <div class="section-header center">
+          <span class="section-label">Где мы</span>
+          <h2 class="section-title">Точки продаж в Самаре</h2>
+          <p class="section-subtitle">
+            Приезжайте за самовывозом или закажите доставку
+          </p>
+        </div>
+
+        <div class="locations-grid">
+          <div class="location-card">
+            <div class="icon">📍</div>
+            <h3>Посёлок Мехзавод</h3>
+            <p>15-й квартал, дом № 1</p>
+            <a href="tel:+79277638805">+7 (927) 763-88-05</a>
+          </div>
+          <div class="location-card">
+            <div class="icon">📍</div>
+            <h3>Ул. Товарная</h3>
+            <p>дом 70</p>
+            <a href="tel:+78469578726">+7 (846) 957-87-26</a>
+          </div>
+          <div class="location-card">
+            <div class="icon">📍</div>
+            <h3>Ул. Средне-Садовая</h3>
+            <p>дом 29</p>
+            <a href="tel:+79379864661">+7 (937) 986-46-61</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="cta-section">
+      <div class="container">
+        <h2>Готовите праздник?</h2>
+        <p>
+          Банкетное обслуживание, фуршеты и свадебные караваи — обсудим меню под
+          ваше событие
+        </p>
+        <a href="#" class="btn" id="ctaOrderBtn">📋 Оставить заявку</a>
+      </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <h3>✦ Алмаз</h3>
+            <p>
+              Готовим лучшее для вас с 2001 года. Натуральные продукты,
+              собственное производство, доставка по Самаре.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h4>Меню</h4>
+            <a href="#catalog">Каталог блюд</a>
+            <a href="#about">О компании</a>
+            <a href="#testimonials">Отзывы</a>
+          </div>
+          <div class="footer-col">
+            <h4>Клиентам</h4>
+            <a href="#locations">Точки продаж</a>
+            <a href="#contacts">Контакты</a>
+          </div>
+          <div class="footer-col">
+            <h4>Связаться</h4>
+            <a href="tel:+79277638805">+7 (927) 763-88-05</a>
+            <a href="mailto:2016almaz@mail.ru">2016almaz@mail.ru</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2001–2026 Кулинария «Алмаз»</span>
+          <span>г. Самара, Поселок Мехзавод, 15-й кв-л, д. 1</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ===== CART DRAWER ===== -->
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+    <div class="drawer" id="drawer">
+      <div class="drawer-header">
+        <h3>Ваш заказ</h3>
+        <button class="drawer-close" id="drawerClose">✕</button>
+      </div>
+      <div class="drawer-body" id="drawerBody">
+        <div class="drawer-empty">Корзина пока пуста</div>
+      </div>
+      <div class="drawer-footer">
+        <div class="drawer-total">
+          <span>Итого</span>
+          <span id="totalPrice">0 ₽</span>
+        </div>
+        <div class="drawer-form">
+          <input type="text" id="ordName" placeholder="Ваше имя" />
+          <input type="tel" id="ordPhone" placeholder="Телефон" />
+          <select id="ordPoint">
+            <option value="Самовывоз — Мехзавод, 15-й кв-л, д. 1">
+              Самовывоз — Мехзавод, 15-й кв-л, д. 1
+            </option>
+            <option value="Самовывоз — ул. Товарная, 70">
+              Самовывоз — ул. Товарная, 70
+            </option>
+            <option value="Самовывоз — ул. Средне-Садовая, 29">
+              Самовывоз — ул. Средне-Садовая, 29
+            </option>
+            <option value="Доставка по Самаре">Доставка по Самаре</option>
+          </select>
+          <textarea
+            id="ordComment"
+            rows="2"
+            placeholder="Комментарий к заказу"
+          ></textarea>
+        </div>
+        <button
+          class="btn btn-primary"
+          style="width: 100%; justify-content: center; border-radius: 40px"
+          id="submitOrder"
+        >
+          Оформить заказ
+        </button>
+        <div class="checkout-msg" id="checkoutMsg">
+          ✅ Заказ принят! Мы позвоним вам для подтверждения в течение 15 минут.
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ===== TELEGRAM НАСТРОЙКИ =====
+      const TELEGRAM_BOT_TOKEN =
+        "8796350807:AAH8qK9gz8vR3avpBHFqm3-uWBPiK3vpCrU";
+      const TELEGRAM_CHAT_ID = "-1003992516249";
+
+      // ===== DATA =====
+      const products = [
+        {
+          id: 1,
+          name: "Торт «По-домашнему»",
+          cat: "Торты",
+          desc: "Классический бисквит с кремом, 1 кг",
+          price: 1250,
+          img: "http://m-files.cdnvideo.ru/lpfile/6/4/c/64c54da55be3b21d6c6484641b298b3d.jpg",
+        },
+        {
+          id: 2,
+          name: "Пирог «Сметанник»",
+          cat: "Пироги",
+          desc: "Нежная классика с маслом и сметаной",
+          price: 480,
+          img: "http://m-files.cdnvideo.ru/lpfile/5/0/4/50428985cfc5f3b36bcd5c24869539a8.jpg",
+        },
+        {
+          id: 3,
+          name: "Пирог с вишней",
+          cat: "Пироги",
+          desc: "Слоёное тесто с сочной вишней",
+          price: 420,
+          img: "http://m-files.cdnvideo.ru/lpfile/1/9/d/19db144191f0fcc65886ab25baaa495c.jpg",
+        },
+        {
+          id: 4,
+          name: "Пирожное «Картошка»",
+          cat: "Сладости",
+          desc: "Печенье, сгущёнка, орех, какао",
+          price: 95,
+          img: "http://m-files.cdnvideo.ru/lpfile/8/6/c/86ca1ad2534dc9a5666b0f8149aa57f6.jpg",
+        },
+        {
+          id: 5,
+          name: "Пирожное «Заварное»",
+          cat: "Сладости",
+          desc: "Изысканный недорогой десерт",
+          price: 85,
+          img: "http://m-files.cdnvideo.ru/lpfile/8/c/0/8c01c19354b87f5c28d09ae1ac0b5d68.jpg",
+        },
+        {
+          id: 6,
+          name: "Трубочка с кремом",
+          cat: "Сладости",
+          desc: "Слоёная трубочка с белковым кремом",
+          price: 90,
+          img: "http://m-files.cdnvideo.ru/lpfile/9/c/b/9cb385850c3143cd61317971907055c4.jpg",
+        },
+        {
+          id: 7,
+          name: "Рулет бисквитный",
+          cat: "Сладости",
+          desc: "Бисквит с масляным или творожным кремом",
+          price: 650,
+          img: "http://m-files.cdnvideo.ru/lpfile/2/1/3/213df2fe3f6f0098bc73962e0c5f2661.jpg",
+        },
+        {
+          id: 8,
+          name: "Венгерка",
+          cat: "Выпечка",
+          desc: "Булочка-конверт с творожной начинкой",
+          price: 65,
+          img: "http://m-files.cdnvideo.ru/lpfile/8/8/6/8868090e7744686aacc3d73b4b0861ea.jpg",
+        },
+        {
+          id: 9,
+          name: "Слойка",
+          cat: "Выпечка",
+          desc: "Натуральная слойка без добавок",
+          price: 55,
+          img: "http://m-files.cdnvideo.ru/lpfile/6/7/4/674c691c9ccb2a8b97aa2189b687d256.jpg",
+        },
+        {
+          id: 10,
+          name: "Булочка восточная",
+          cat: "Выпечка",
+          desc: "Самса, эчпочмак — 20+ начинок",
+          price: 60,
+          img: "http://m-files.cdnvideo.ru/lpfile/6/3/c/63c2b5adba85ffe44f9d6d940fd72236.jpg",
+        },
+        {
+          id: 11,
+          name: "Аппетитка",
+          cat: "Выпечка",
+          desc: "Слоёное тесто, курица, помидор, чеснок",
+          price: 70,
+          img: "http://m-files.cdnvideo.ru/lpfile/0/5/2/052b7d5e987c7f0d69d97ed9c06e2f4f.jpg",
+        },
+        {
+          id: 12,
+          name: "Салат овощной",
+          cat: "Салаты",
+          desc: "Свежие овощи, лёгкая заправка",
+          price: 230,
+          img: "http://m-files.cdnvideo.ru/lpfile/4/e/6/4e611e93cab9252c73e5f95de4932d48.jpg",
+        },
+        {
+          id: 13,
+          name: "Торт печёночный",
+          cat: "Закуски",
+          desc: 'Мясной "торт" для праздничного стола',
+          price: 390,
+          img: "http://m-files.cdnvideo.ru/lpfile/4/5/e/45e20a1e4889f2b01245e86f05787366.jpg",
+        },
+        {
+          id: 14,
+          name: "Заливное мясное",
+          cat: "Закуски",
+          desc: "Домашнее заливное для праздника",
+          price: 350,
+          img: "http://m-files.cdnvideo.ru/lpfile/6/5/c/65c2e45d7bc9f60b5c52c3fe85e57a3c.jpg",
+        },
+        {
+          id: 15,
+          name: "Мясное блюдо дня",
+          cat: "Горячее",
+          desc: "Только свежие продукты",
+          price: 320,
+          img: "http://m-files.cdnvideo.ru/lpfile/1/2/3/1232b0a891d94fbf461ee1ed3fc9ca0a.jpg",
+        },
+        {
+          id: 16,
+          name: "Рыбное блюдо дня",
+          cat: "Горячее",
+          desc: "Рыба, приготовленная с заботой",
+          price: 340,
+          img: "http://m-files.cdnvideo.ru/lpfile/a/6/9/a691c0892e8ceb8710b08fa72f33411c.jpg",
+        },
+        {
+          id: 17,
+          name: "Суп с домашней лапшой",
+          cat: "Горячее",
+          desc: "Куриный суп с лапшой ручной резки",
+          price: 180,
+          img: "http://m-files.cdnvideo.ru/lpfile/f/7/c/f7cea085797ade31df037db705ea0f42.jpg",
+        },
+        {
+          id: 18,
+          name: "Каравай свадебный",
+          cat: "Банкет",
+          desc: "По традиционным рецептам, на заказ",
+          price: 1800,
+          img: "http://m-files.cdnvideo.ru/lpfile/d/0/1/d01c0ed21b66b1dc26c5a917fc5d1cd4.jpg",
+        },
+        {
+          id: 19,
+          name: "Банкетный набор",
+          cat: "Банкет",
+          desc: "Ассорти для фуршета",
+          price: 1500,
+          img: "http://m-files.cdnvideo.ru/lpfile/d/4/2/d428724156d4b1a6b6a28c414c549dc3.jpg",
+        },
+      ];
+
+      // ===== STATE =====
+      const cats = ["Все", ...Array.from(new Set(products.map((p) => p.cat)))];
+      let activeCat = "Все";
+      let qtyState = {};
+      let cart = {};
+
+      // Инициализируем qtyState с 0 для всех продуктов
+      products.forEach((p) => {
+        qtyState[p.id] = 0;
+      });
+
+      // ===== RENDER =====
+      function renderFilters() {
+        const el = document.getElementById("filters");
+        el.innerHTML = cats
+          .map(
+            (c) =>
+              `<button class="filter-btn ${c === activeCat ? "active" : ""}" data-cat="${c}">${c}</button>`,
+          )
+          .join("");
+        el.querySelectorAll(".filter-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeCat = btn.dataset.cat;
+            renderFilters();
+            renderGrid();
+          });
+        });
+      }
+
+      function renderGrid() {
+        const list =
+          activeCat === "Все"
+            ? products
+            : products.filter((p) => p.cat === activeCat);
+        const grid = document.getElementById("grid");
+        grid.innerHTML = list
+          .map((p) => {
+            const q = qtyState[p.id] || 0;
+            return `
+          <div class="product-card">
+            <div class="product-image">
+              <img src="${p.img}" alt="${p.name}" loading="lazy">
+            </div>
+            <div class="product-body">
+              <div class="product-category">${p.cat}</div>
+              <div class="product-name">${p.name}</div>
+              <div class="product-desc">${p.desc}</div>
+              <div class="product-footer">
+                <div class="product-price">${p.price} ₽</div>
+                <div class="product-actions">
+                  <div class="qty-control">
+                    <button data-act="dec" data-id="${p.id}">−</button>
+                    <span id="q-${p.id}">${q}</span>
+                    <button data-act="inc" data-id="${p.id}">+</button>
+                  </div>
+                  <button class="add-to-cart" data-add="${p.id}">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+          })
+          .join("");
+
+        grid.querySelectorAll("[data-act]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = parseInt(btn.dataset.id);
+            const cur = qtyState[id] || 0;
+            qtyState[id] =
+              btn.dataset.act === "inc" ? cur + 1 : Math.max(0, cur - 1);
+            document.getElementById(`q-${id}`).textContent = qtyState[id];
+          });
+        });
+
+        grid.querySelectorAll("[data-add]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = parseInt(btn.dataset.add);
+            const q = qtyState[id] || 0;
+            if (q === 0) {
+              alert("Выберите количество товара (нажмите +)");
+              return;
+            }
+            cart[id] = (cart[id] || 0) + q;
+            updateCartUI();
+            btn.textContent = "✓";
+            btn.classList.add("added");
+            setTimeout(() => {
+              btn.textContent = "+";
+              btn.classList.remove("added");
+            }, 800);
+          });
+        });
+      }
+
+      // ===== CART =====
+      function updateCartUI() {
+        const ids = Object.keys(cart).filter((id) => cart[id] > 0);
+        document.getElementById("cartCount").textContent = ids.reduce(
+          (s, id) => s + cart[id],
+          0,
+        );
+
+        const body = document.getElementById("drawerBody");
+        if (ids.length === 0) {
+          body.innerHTML =
+            '<div class="drawer-empty">🛒 Корзина пока пуста</div>';
+        } else {
+          body.innerHTML = ids
+            .map((id) => {
+              const p = products.find((pp) => pp.id == id);
+              return `
+            <div class="drawer-item">
+              <img src="${p.img}" alt="${p.name}">
+              <div class="drawer-item-info">
+                <h4>${p.name}</h4>
+                <div class="meta">${cart[id]} × ${p.price} ₽</div>
+                <button class="drawer-item-remove" data-remove="${id}">✕ Убрать</button>
+              </div>
+              <div class="drawer-item-price">${cart[id] * p.price} ₽</div>
+            </div>
+          `;
+            })
+            .join("");
+          body.querySelectorAll("[data-remove]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              delete cart[btn.dataset.remove];
+              updateCartUI();
+            });
+          });
+        }
+
+        const total = ids.reduce((s, id) => {
+          const p = products.find((pp) => pp.id == id);
+          return s + cart[id] * p.price;
+        }, 0);
+        document.getElementById("totalPrice").textContent =
+          total.toLocaleString("ru-RU") + " ₽";
+      }
+
+      // ===== DRAWER =====
+      function openDrawer() {
+        document.getElementById("drawer").classList.add("open");
+        document.getElementById("drawerOverlay").classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+      function closeDrawer() {
+        document.getElementById("drawer").classList.remove("open");
+        document.getElementById("drawerOverlay").classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      document.getElementById("cartBtn").addEventListener("click", openDrawer);
+      document
+        .getElementById("drawerClose")
+        .addEventListener("click", closeDrawer);
+      document
+        .getElementById("drawerOverlay")
+        .addEventListener("click", closeDrawer);
+
+      // ===== TELEGRAM ОТПРАВКА =====
+      async function sendOrderToTelegram(data) {
+        const message =
+          "📦 *Новый заказ из Алмаз!*" +
+          "\n\n" +
+          "👤 *Имя:* " +
+          data.name +
+          "\n" +
+          "📱 *Телефон:* " +
+          data.phone +
+          "\n" +
+          "🏠 *Точка:* " +
+          data.point +
+          "\n" +
+          "💬 *Комментарий:* " +
+          (data.comment || "нет") +
+          "\n\n" +
+          "🛒 *Состав заказа:*\n" +
+          data.items +
+          "\n\n" +
+          "💰 *Сумма:* " +
+          data.total +
+          " ₽" +
+          "\n" +
+          "⏰ *Время:* " +
+          new Date().toLocaleString("ru-RU");
+
+        const response = await fetch(
+          "https://api.telegram.org/bot" + TELEGRAM_BOT_TOKEN + "/sendMessage",
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              chat_id: TELEGRAM_CHAT_ID,
+              text: message,
+              parse_mode: "Markdown",
+            }),
+          },
+        );
+        return response.json();
+      }
+
+      // ===== ORDER =====
+      document
+        .getElementById("submitOrder")
+        .addEventListener("click", async () => {
+          const name = document.getElementById("ordName").value.trim();
+          const phone = document.getElementById("ordPhone").value.trim();
+          const point = document.getElementById("ordPoint").value;
+          const comment = document.getElementById("ordComment").value.trim();
+          const ids = Object.keys(cart).filter((id) => cart[id] > 0);
+
+          if (ids.length === 0) {
+            alert("Добавьте блюда в корзину");
+            return;
+          }
+          if (!name || !phone) {
+            alert("Укажите имя и телефон");
+            return;
+          }
+          if (phone.replace(/\D/g, "").length < 10) {
+            alert("Введите корректный номер телефона");
+            return;
+          }
+
+          const btn = document.getElementById("submitOrder");
+          btn.disabled = true;
+          btn.textContent = "Отправка...";
+
+          try {
+            const items = ids
+              .map((id) => {
+                const p = products.find((pp) => pp.id == id);
+                return `• ${p.name} — ${cart[id]} шт. × ${p.price} ₽ = ${cart[id] * p.price} ₽`;
+              })
+              .join("\n");
+
+            const total = ids.reduce((s, id) => {
+              const p = products.find((pp) => pp.id == id);
+              return s + cart[id] * p.price;
+            }, 0);
+
+            const data = {
+              name: name,
+              phone: phone,
+              point: point,
+              comment: comment,
+              items: items,
+              total: total,
+            };
+
+            const result = await sendOrderToTelegram(data);
+
+            if (result.ok) {
+              const msg = document.getElementById("checkoutMsg");
+              msg.classList.add("show");
+
+              cart = {};
+              updateCartUI();
+
+              document.getElementById("ordName").value = "";
+              document.getElementById("ordPhone").value = "";
+              document.getElementById("ordComment").value = "";
+
+              setTimeout(() => {
+                msg.classList.remove("show");
+                closeDrawer();
+              }, 3000);
+            } else {
+              alert("❌ Ошибка отправки. Попробуйте позже.");
+              console.error("Telegram error:", result);
+            }
+          } catch (error) {
+            alert("❌ Ошибка сети. Проверьте подключение.");
+            console.error("Error:", error);
+          } finally {
+            btn.disabled = false;
+            btn.textContent = "Оформить заказ";
+          }
+        });
+
+      // ===== CTA КНОПКА =====
+      document.getElementById("ctaOrderBtn").addEventListener("click", (e) => {
+        e.preventDefault();
+        openDrawer();
+      });
+
+      // ===== BURGER =====
+      document.getElementById("burgerBtn").addEventListener("click", () => {
+        document.getElementById("mainNav").classList.toggle("open");
+      });
+      document.querySelectorAll("#mainNav a").forEach((a) => {
+        a.addEventListener("click", () =>
+          document.getElementById("mainNav").classList.remove("open"),
+        );
+      });
+
+      // ===== SCROLL HEADER =====
+      window.addEventListener("scroll", () => {
+        document
+          .querySelector("header")
+          .classList.toggle("scrolled", window.scrollY > 20);
+      });
+
+      // ===== INIT =====
+      renderFilters();
+      renderGrid();
+      updateCartUI();
+    </script>
+  </body>
+</html>
